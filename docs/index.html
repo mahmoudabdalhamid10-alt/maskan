@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>maskan — redesign a room in one brief</title>
+<meta name="description" content="Interior render studio: a structured brief, the exact prompt an image model needs, and a deterministic procedural render you can see without an API key." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">maskan<span>·</span><em>مسكن</em></div>
+    <nav><a href="#brief">Brief</a><a href="#prompt">Prompt</a><a href="#truth">Reality check</a>
+      <a class="pill" href="https://github.com/mahmoudabdalhamid10-alt/maskan">GitHub ↗</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <div class="eyebrow">interior render studio</div>
+    <h1>One brief.<br>A room you can see.</h1>
+    <p class="sub">
+      Pick the room, the style and the light. maskan writes the exact prompt an image model needs,
+      then draws a deterministic scene from the same brief so you can judge the direction before you
+      spend a single generation. No key ships with this page, and the drawing is not pretending to be
+      a model output.
+    </p>
+  </section>
+
+  <section class="studio" id="brief">
+    <aside class="controls">
+      <div class="group"><div class="label">Room</div><div class="chips" id="rooms"></div></div>
+      <div class="group"><div class="label">Style</div><div class="chips" id="styles"></div></div>
+      <div class="group"><div class="label">Light</div><div class="chips" id="lights"></div></div>
+      <div class="group"><div class="label">Materials <span class="hint">up to four</span></div><div class="chips" id="materials"></div></div>
+      <label class="switch"><input type="checkbox" id="keep" checked /><span>Keep the source layout unchanged</span></label>
+      <div class="actions">
+        <button class="btn solid" id="download">Download scene (SVG)</button>
+        <button class="btn ghost" id="copy">Copy prompt</button>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <div class="frame" id="frame"></div>
+      <div class="stage-foot">
+        <div class="palette" id="palette"></div>
+        <div class="stage-note" id="stage-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prompt-block" id="prompt">
+    <div class="p-head"><h2>The prompt this brief produces</h2><span class="mono" id="spec-line">—</span></div>
+    <pre id="prompt-text">—</pre>
+    <div class="p-cols">
+      <div><div class="label">Negative prompt</div><pre class="neg" id="negative"></pre></div>
+      <div>
+        <div class="label">Why it is structured this way</div>
+        <p class="why">
+          A one-line request like "make it japandi" gives the model freedom over the architecture too,
+          and you get back a different flat. The brief separates four things that must not blur: the
+          room and its furniture, the style, the light, and the constraint that walls, windows and
+          proportions stay where they are. Materials and camera come last because they are the
+          cheapest things to vary while judging a direction.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="truth">
+    <h2 class="sec">Reality check</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Real</h3>
+        <ul>
+          <li>The brief builder: room, style, light, materials, camera and a layout guard, validated against fixed vocabularies.</li>
+          <li>The prompt and negative prompt, generated from the brief and shown verbatim.</li>
+          <li>The render path in <code>src/render.py</code>: image generation and image editing (source photo in, same room out), retries, loud failure.</li>
+          <li>The SVG scene below, drawn from the same spec: it is a real renderer, just not a neural one.</li>
+        </ul>
+      </div>
+      <div class="card muted">
+        <h3>Stand-in</h3>
+        <ul>
+          <li>The picture is procedural: shapes, palette and light from your brief, not a photoreal render.</li>
+          <li>No photo is uploaded and no model is called on this page.</li>
+          <li>A photoreal result needs the image API and, for a redesign of an existing room, the source photo sent to the edit endpoint.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div>maskan · interior briefs and renders</div>
+  <div class="mono">deterministic scene · structured prompt</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
